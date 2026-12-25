@@ -1,0 +1,66 @@
+<Window
+    x:Class="YiDaZi.DiagnosticsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="兼容性诊断"
+    Width="760"
+    Height="620"
+    MinWidth="640"
+    MinHeight="480"
+    WindowStartupLocation="CenterOwner">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock FontSize="24" FontWeight="SemiBold" Text="兼容性诊断" />
+            <TextBlock
+                Margin="0,6,0,0"
+                Foreground="{StaticResource TextSecondaryBrush}"
+                Text="检查系统、显示器缩放、OCR、语音和本机存储环境。" />
+        </StackPanel>
+        <TextBox
+            x:Name="ReportTextBox"
+            Grid.Row="1"
+            Margin="0,18,0,14"
+            Padding="14"
+            AcceptsReturn="True"
+            FontFamily="Cascadia Mono, Consolas"
+            FontSize="12"
+            IsReadOnly="True"
+            TextWrapping="NoWrap"
+            VerticalContentAlignment="Top"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Auto" />
+        <Grid Grid.Row="2">
+            <TextBlock
+                x:Name="StatusText"
+                VerticalAlignment="Center"
+                Foreground="{StaticResource TextSecondaryBrush}" />
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <Button
+                    Click="Refresh_Click"
+                    Content="重新检测"
+                    Cursor="Hand"
+                    Padding="14,8"
+                    Style="{StaticResource SecondaryButtonStyle}" />
+                <Button
+                    Margin="8,0,0,0"
+                    Click="Copy_Click"
+                    Content="复制诊断信息"
+                    Cursor="Hand"
+                    Padding="14,8"
+                    Style="{StaticResource SecondaryButtonStyle}" />
+                <Button
+                    Margin="8,0,0,0"
+                    Click="Close_Click"
+                    Content="关闭"
+                    Cursor="Hand"
+                    Padding="18,8"
+                    Style="{StaticResource PrimaryButtonStyle}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

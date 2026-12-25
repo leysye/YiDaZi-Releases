@@ -1,0 +1,46 @@
+<Window
+    x:Class="YiDaZi.MiddleDragOverlayWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="中键框选翻译"
+    WindowStyle="None"
+    ResizeMode="NoResize"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ShowInTaskbar="False"
+    ShowActivated="False"
+    Focusable="False"
+    IsHitTestVisible="False"
+    Topmost="True"
+    Cursor="Cross">
+    <Canvas x:Name="OverlayCanvas">
+        <Rectangle
+            x:Name="ShadeTop"
+            Fill="#660B1220" />
+        <Rectangle
+            x:Name="ShadeBottom"
+            Fill="#660B1220" />
+        <Rectangle
+            x:Name="ShadeLeft"
+            Fill="#660B1220" />
+        <Rectangle
+            x:Name="ShadeRight"
+            Fill="#660B1220" />
+        <Rectangle
+            x:Name="SelectionBorder"
+            Fill="#12FFFFFF"
+            Stroke="#FF4D8DFF"
+            StrokeThickness="2"
+            Visibility="Collapsed" />
+        <Border
+            x:Name="HintPanel"
+            Padding="16,9"
+            Background="#E8172033"
+            CornerRadius="9">
+            <TextBlock
+                Foreground="White"
+                FontSize="13"
+                Text="中键拖动框选，按 Esc 取消" />
+        </Border>
+    </Canvas>
+</Window>

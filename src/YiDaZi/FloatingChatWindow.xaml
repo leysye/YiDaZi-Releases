@@ -1,0 +1,175 @@
+<Window
+    x:Class="YiDaZi.FloatingChatWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="基于选区提问"
+    Width="430"
+    MinHeight="150"
+    MaxHeight="650"
+    SizeToContent="Height"
+    WindowStyle="None"
+    ResizeMode="NoResize"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ShowInTaskbar="False"
+    Topmost="True"
+    KeyDown="Window_KeyDown">
+    <Border
+        Margin="12"
+        Background="White"
+        BorderBrush="#FFDCE3EE"
+        BorderThickness="1"
+        CornerRadius="14">
+        <Border.Effect>
+            <DropShadowEffect
+                BlurRadius="26"
+                Direction="270"
+                Opacity="0.22"
+                ShadowDepth="6" />
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid
+                Margin="15,11,10,7"
+                MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <Border
+                        Width="30"
+                        Height="30"
+                        Background="#FFEAF0FF"
+                        CornerRadius="8">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource AccentBrush}"
+                            Text="译" />
+                    </Border>
+                    <StackPanel Margin="9,0,0,0">
+                        <TextBlock FontSize="14" FontWeight="SemiBold" Text="基于选区提问" />
+                        <TextBlock
+                            x:Name="ModelText"
+                            Margin="0,2,0,0"
+                            FontSize="10"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Text="聊天模型" />
+                    </StackPanel>
+                </StackPanel>
+                <Button
+                    Grid.Column="1"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    AutomationProperties.Name="关闭聊天窗口"
+                    Click="Close_Click"
+                    Content="×"
+                    Cursor="Hand"
+                    FontSize="18"
+                    Foreground="{StaticResource TextSecondaryBrush}"
+                    ToolTip="关闭" />
+            </Grid>
+
+            <Border
+                Grid.Row="1"
+                Margin="15,0,15,8"
+                Padding="9,7"
+                Background="#FFF5F8FC"
+                BorderBrush="#FFE3EAF4"
+                BorderThickness="1"
+                CornerRadius="8">
+                <TextBlock
+                    x:Name="ContextPreviewText"
+                    MaxHeight="42"
+                    FontSize="10"
+                    Foreground="{StaticResource TextSecondaryBrush}"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="Wrap" />
+            </Border>
+
+            <Grid
+                x:Name="ConversationPanel"
+                Grid.Row="2"
+                Margin="15,0,15,8"
+                Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ScrollViewer
+                    x:Name="MessagesScrollViewer"
+                    MaxHeight="390"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="MessagesPanel" />
+                </ScrollViewer>
+                <ProgressBar
+                    x:Name="ChatProgress"
+                    Grid.Row="1"
+                    Height="3"
+                    Margin="0,8,0,0"
+                    IsIndeterminate="True"
+                    Visibility="Collapsed" />
+            </Grid>
+
+            <Grid Grid.Row="3" Margin="13,0,13,13">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border
+                    Padding="9,0,6,0"
+                    Background="#FFF7F9FC"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="9">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="13"
+                            Foreground="#FF8491A5"
+                            Text="◌" />
+                        <TextBox
+                            x:Name="QuestionTextBox"
+                            Grid.Column="1"
+                            Margin="6,0,0,0"
+                            Padding="0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            KeyDown="QuestionTextBox_KeyDown"
+                            FontSize="11"
+                            VerticalContentAlignment="Center" />
+                    </Grid>
+                </Border>
+                <Button
+                    x:Name="SendButton"
+                    Grid.Column="1"
+                    Width="34"
+                    Height="34"
+                    Margin="8,0,0,0"
+                    Padding="0"
+                    AutomationProperties.Name="发送或停止聊天"
+                    Click="Send_Click"
+                    Content="➤"
+                    Cursor="Hand"
+                    FontSize="13"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    ToolTip="发送；生成中再次点击可停止" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

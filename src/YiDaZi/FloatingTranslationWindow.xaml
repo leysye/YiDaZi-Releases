@@ -1,0 +1,371 @@
+<Window
+    x:Class="YiDaZi.FloatingTranslationWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="译搭子"
+    Width="520"
+    MinWidth="460"
+    MaxWidth="620"
+    SizeToContent="Height"
+    MaxHeight="720"
+    WindowStyle="None"
+    ResizeMode="NoResize"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ShowInTaskbar="False"
+    Topmost="True"
+    KeyDown="Window_KeyDown">
+    <Border
+        Margin="12"
+        Background="White"
+        BorderBrush="#FFE0E5EE"
+        BorderThickness="1"
+        CornerRadius="14">
+        <Border.Effect>
+            <DropShadowEffect
+                BlurRadius="28"
+                Direction="270"
+                Opacity="0.22"
+                ShadowDepth="6" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid
+                Margin="16,12,12,6"
+                MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border
+                        Width="28"
+                        Height="28"
+                        Background="#FFEAF0FF"
+                        CornerRadius="8">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource AccentBrush}"
+                            Text="译" />
+                    </Border>
+                    <TextBlock
+                        Margin="9,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="15"
+                        FontWeight="SemiBold"
+                        Text="译搭子" />
+                    <TextBlock
+                        x:Name="ProviderText"
+                        Margin="8,1,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="{StaticResource TextSecondaryBrush}" />
+                </StackPanel>
+                <StackPanel
+                    Grid.Column="1"
+                    Orientation="Horizontal">
+                    <Button
+                        x:Name="PinButton"
+                        Width="34"
+                        Height="30"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="Pin_Click"
+                        Content="钉住"
+                        Cursor="Hand"
+                        FontSize="11"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        ToolTip="钉住后，点击其他窗口不会关闭本卡片" />
+                    <Button
+                        Width="30"
+                        Height="30"
+                        Padding="0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        AutomationProperties.Name="关闭翻译窗口"
+                        Click="Close_Click"
+                        Content="×"
+                        Cursor="Hand"
+                        FontSize="20"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        ToolTip="关闭" />
+                </StackPanel>
+            </Grid>
+
+            <Border
+                Grid.Row="1"
+                Margin="16,4,16,0"
+                Padding="12,9"
+                Background="#FFF6F8FB"
+                CornerRadius="9">
+                <RichTextBox
+                    x:Name="OriginalTextBox"
+                    MaxHeight="146"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    IsDocumentEnabled="True"
+                    IsReadOnly="True"
+                    Padding="0"
+                    ToolTip="单击原文中的词查看词义"
+                    VerticalScrollBarVisibility="Auto">
+                    <FlowDocument PagePadding="0" />
+                </RichTextBox>
+            </Border>
+
+            <Grid Grid.Row="2" Margin="16,10,16,2">
+                <WrapPanel VerticalAlignment="Center">
+                    <StackPanel
+                        Margin="0,0,12,4"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Text="译为" />
+                        <ComboBox
+                            x:Name="TargetLanguageComboBox"
+                            MinWidth="138"
+                            Margin="8,0,0,0"
+                            SelectionChanged="TargetLanguage_SelectionChanged" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,0,12,4"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            Text="语气" />
+                        <ComboBox
+                            x:Name="ToneComboBox"
+                            Width="82"
+                            Margin="8,0,0,0"
+                            SelectionChanged="Tone_SelectionChanged" />
+                    </StackPanel>
+                    <TextBlock
+                        x:Name="AutoTargetHintText"
+                        Margin="0,0,12,4"
+                        VerticalAlignment="Center"
+                        FontSize="10"
+                        Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="10"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        Text="点词可查义" />
+                </WrapPanel>
+                <ProgressBar
+                    x:Name="LoadingProgress"
+                    Width="72"
+                    Height="4"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    IsIndeterminate="True"
+                    Visibility="Collapsed" />
+            </Grid>
+
+            <Border
+                Grid.Row="3"
+                Margin="16,8,16,0"
+                Padding="12,10"
+                Background="#FFF7FAFF"
+                BorderBrush="#FFE0E8F8"
+                BorderThickness="1"
+                CornerRadius="9">
+                <RichTextBox
+                    x:Name="TranslatedTextBox"
+                    MinHeight="74"
+                    MaxHeight="250"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    IsDocumentEnabled="True"
+                    IsReadOnly="True"
+                    Padding="0"
+                    ToolTip="单击译文中的词查看词义"
+                    VerticalScrollBarVisibility="Auto">
+                    <FlowDocument PagePadding="0" />
+                </RichTextBox>
+            </Border>
+
+            <Border
+                x:Name="ErrorPanel"
+                Grid.Row="4"
+                Margin="16,10,16,0"
+                Padding="10,8"
+                Background="#FFFFF3F3"
+                CornerRadius="8"
+                Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock
+                        x:Name="ErrorText"
+                        Foreground="{StaticResource DangerBrush}"
+                        TextWrapping="Wrap" />
+                    <Button
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Left"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Click="OpenSettings_Click"
+                        Content="打开翻译服务设置"
+                        Cursor="Hand"
+                        Foreground="{StaticResource AccentBrush}" />
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="5" Margin="16,12,16,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button
+                        x:Name="CopyTranslationButton"
+                        Padding="14,7"
+                        Click="CopyTranslation_Click"
+                        Content="复制译文"
+                        Cursor="Hand"
+                        Style="{StaticResource PrimaryButtonStyle}" />
+                    <Button
+                        x:Name="CopyBilingualButton"
+                        Grid.Column="1"
+                        Margin="8,0,0,0"
+                        Padding="12,7"
+                        Click="CopyBilingual_Click"
+                        Content="复制双语"
+                        Cursor="Hand"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                    <TextBlock
+                        x:Name="StatusText"
+                        Grid.Column="2"
+                        Margin="10,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        FontSize="11"
+                        Foreground="{StaticResource TextSecondaryBrush}" />
+                    <Button
+                        x:Name="RetryButton"
+                        Grid.Column="3"
+                        Padding="12,7"
+                        Click="Retry_Click"
+                        Content="重译"
+                        Cursor="Hand"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                </Grid>
+                <Grid Grid.Row="1" Margin="0,9,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Padding="9,0,4,0"
+                        Background="#FFF7F9FC"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <TextBox
+                            x:Name="QuickChatInputTextBox"
+                            Padding="0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            GotFocus="QuickChatInput_GotFocus"
+                            KeyDown="QuickChatInput_KeyDown"
+                            LostFocus="QuickChatInput_LostFocus"
+                            FontSize="11"
+                            VerticalContentAlignment="Center"
+                            ToolTip="发送后才打开聊天窗口" />
+                    </Border>
+                    <Button
+                        Grid.Column="1"
+                        Width="32"
+                        Height="32"
+                        Margin="7,0,0,0"
+                        Padding="0"
+                        AutomationProperties.Name="基于当前内容提问"
+                        Click="QuickChatSend_Click"
+                        Content="➤"
+                        Cursor="Hand"
+                        FontSize="12"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        ToolTip="发送提问" />
+                    <Button
+                        x:Name="ExplainButton"
+                        Grid.Column="2"
+                        Margin="7,0,0,0"
+                        Padding="12,7"
+                        Click="Explain_Click"
+                        Content="解释"
+                        Cursor="Hand"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                </Grid>
+            </Grid>
+
+            <Popup
+                x:Name="WordLookupPopup"
+                AllowsTransparency="True"
+                Placement="Mouse"
+                PopupAnimation="Fade"
+                StaysOpen="False">
+                <Border
+                    Width="300"
+                    Margin="8"
+                    Padding="13"
+                    Background="White"
+                    BorderBrush="#FFDDE3ED"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                    <Border.Effect>
+                        <DropShadowEffect
+                            BlurRadius="18"
+                            Direction="270"
+                            Opacity="0.2"
+                            ShadowDepth="4" />
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock
+                            x:Name="LookupWordText"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            TextWrapping="Wrap" />
+                        <ProgressBar
+                            x:Name="LookupProgress"
+                            Height="3"
+                            Margin="0,7,0,0"
+                            IsIndeterminate="True"
+                            Visibility="Collapsed" />
+                        <TextBlock
+                            x:Name="LookupResultText"
+                            Margin="0,7,0,0"
+                            FontSize="14"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            x:Name="LookupProviderText"
+                            Margin="0,7,0,0"
+                            FontSize="10"
+                            Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </Popup>
+        </Grid>
+    </Border>
+</Window>
+
