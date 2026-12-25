@@ -2,16 +2,15 @@
 
 ## 发布范围
 
-本项目的 GitHub 发布只上传脱敏后的 Windows x64 安装 ZIP 和校验信息，不上传源码、测试、脚本、本机配置或用户数据。
+本项目在同一个 GitHub 仓库公开脱敏后的工具介绍、源码、测试、脚本和文档；GitHub Release 手动附件只上传脱敏后的 Windows x64 安装 ZIP。本机配置、用户数据、模型、离线词典数据库和构建产物不上传。
 
 发布资产：
 
 ```text
 YiDaZi-win-x64-v0.13.2.zip
-YiDaZi-win-x64-v0.13.2.zip.sha256
 ```
 
-GitHub 仓库可以是只有一个空提交的发布仓库，不需要包含源码目录。发布说明可以写在 GitHub Release 页面，不需要创建源码分支或公开代码。
+仓库默认分支为 `main`。`v0.13.2` 标签与 `main` 指向同一份脱敏源码，因此 GitHub Release 页自动生成的 `Source code (zip)` 和 `Source code (tar.gz)` 是完整、非空的源码包。Release 手动附件的 SHA256 同时写在 Release 说明和本文件中。
 
 ## ZIP 允许包含
 
@@ -60,8 +59,9 @@ GitHub 仓库可以是只有一个空提交的发布仓库，不需要包含源�
 - [ ] ZIP 内文本文件敏感命中为 0。
 - [ ] EXE 精确敏感标记命中为 0。
 - [ ] ZIP SHA256 已记录并与 `.sha256` 文件一致。
-- [ ] 仓库没有源码目录或源码提交。
-- [ ] GitHub Release 只附加 ZIP 和 SHA256 校验文件。
+- [ ] 脱敏后的源码、测试、脚本和文档已提交到默认分支。
+- [ ] 版本标签指向源码提交，Release 自动生成的源码包非空。
+- [ ] GitHub Release 手动附件只保留安装 ZIP，SHA256 写在 Release 说明中。
 
 ## 当前验证
 
@@ -80,20 +80,18 @@ SHA256：d4d7fa040ca65068203fd67e25cf6a00ee0cd36910a5524aa850fde9bee68f97
 ```text
 仓库：https://github.com/leysye/YiDaZi-Releases
 Release：https://github.com/leysye/YiDaZi-Releases/releases/tag/v0.13.2
-仓库文件数：0
+源码位置：默认分支 main，与 v0.13.2 标签一致
 Release 资产数：1
 资产：YiDaZi-win-x64-v0.13.2.zip
 远程下载 SHA256：d4d7fa040ca65068203fd67e25cf6a00ee0cd36910a5524aa850fde9bee68f97
 ```
 
-发布仓库是空提交默认分支，没有任何源码文件。Release 只附加脱敏 ZIP，哈希已通过重新下载验证。
+`main` 分支包含脱敏后的 README、源代码、测试、脚本和文档；`v0.13.2` 标签与源码提交对齐，Release 页的自动源码包可直接获取。Release 手动附件只保留脱敏 ZIP，哈希已通过重新下载验证。
 
 ## GitHub 发布方式
 
 1. 在 Brave 中确认已登录 GitHub。
-2. 创建发布仓库或选择已有发布仓库，不初始化源码。
-3. 创建 `v0.13.2` Release。
-4. 只上传 ZIP 和 SHA256 文件。
-5. 记录最终 Release 链接和资产的 SHA256。
-
-如果使用空提交创建默认分支，仓库树可以保持为空，Release 附件仍然可以正常下载。
+2. 将脱敏后的工具介绍、源码、测试、脚本和文档提交到默认分支。
+3. 在同一个仓库创建 `v0.13.2` Release，标签必须指向该源码提交。
+4. Release 手动附件只上传脱敏 ZIP，并在说明中写入 SHA256。
+5. 验证 Release 自动生成的源码包非空，记录最终 Release 链接和资产 SHA256。
